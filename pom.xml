@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>rwanda.rental.rw</groupId>
-	<artifactId>ERMS</artifactId>
+	<artifactId>equipment-rental-management-system</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
