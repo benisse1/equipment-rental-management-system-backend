@@ -1,3 +1,4 @@
+
 package rwanda.rental.rw.controller;
 
 import java.util.List;
@@ -8,12 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import rwanda.rental.rw.domain.EquipmentItem;
 import rwanda.rental.rw.service.EquipmentItemService;
 
 @RestController
 @RequestMapping("/api/equipment-items")
+@CrossOrigin(origins = "*")
 public class EquipmentItemController {
 
     @Autowired
