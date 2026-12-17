@@ -16,6 +16,7 @@ import rwanda.rental.rw.service.RentalOrderService;
 
 @RestController
 @RequestMapping("/api/customers")
+@CrossOrigin(origins = "*")
 public class CustomerController {
 
     @Autowired

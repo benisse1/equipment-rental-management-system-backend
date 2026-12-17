@@ -13,6 +13,7 @@ import rwanda.rental.rw.service.InvoiceLineService;
 
 @RestController
 @RequestMapping("/api/invoice-lines")
+@CrossOrigin(origins = "*")
 public class InvoiceLineController {
 
     @Autowired

@@ -14,6 +14,7 @@ import rwanda.rental.rw.service.EquipmentCategoryService;
 
 @RestController
 @RequestMapping("/api/equipment-categories")
+@CrossOrigin(origins = "*")
 public class EquipmentCategoryController {
 
     @Autowired
@@ -22,6 +23,9 @@ public class EquipmentCategoryController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody EquipmentCategory category) {
         String msg = categoryService.saveCategory(category);
+        if (msg.contains("already exists")) {
+            return new ResponseEntity<>(msg, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(msg, HttpStatus.CREATED);
     }
 
@@ -49,6 +53,9 @@ public class EquipmentCategoryController {
         String msg = categoryService.updateCategory(id, c);
         if (msg.equals("not found")) {
             return new ResponseEntity<>("The equipment category with that id does not exist", HttpStatus.NOT_FOUND);
+        }
+        if (msg.contains("already exists")) {
+            return new ResponseEntity<>(msg, HttpStatus.CONFLICT);
         }
         return ResponseEntity.ok(msg);
     }

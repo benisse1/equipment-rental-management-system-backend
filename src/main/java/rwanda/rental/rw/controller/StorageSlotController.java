@@ -14,6 +14,7 @@ import rwanda.rental.rw.service.StorageSlotService;
 
 @RestController
 @RequestMapping("/api/storage-slots")
+@CrossOrigin(origins = "*")
 public class StorageSlotController {
 
     @Autowired
@@ -22,6 +23,9 @@ public class StorageSlotController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody StorageSlot slot) {
         String msg = slotService.saveSlot(slot);
+        if (msg.contains("already exists")) {
+            return new ResponseEntity<>(msg, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(msg, HttpStatus.CREATED);
     }
 
@@ -49,6 +53,9 @@ public class StorageSlotController {
         String msg = slotService.updateSlot(id, s);
         if (msg.equals("not found")) {
             return new ResponseEntity<>("The storage slot with that id does not exist", HttpStatus.NOT_FOUND);
+        }
+        if (msg.contains("already exists")) {
+            return new ResponseEntity<>(msg, HttpStatus.CONFLICT);
         }
         return ResponseEntity.ok(msg);
     }
