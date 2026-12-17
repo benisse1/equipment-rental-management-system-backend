@@ -17,12 +17,16 @@ public class EquipmentCategoryService {
     private EquipmentCategoryRepository categoryRepo;
 
     public String saveCategory(EquipmentCategory category) {
+        String name = category.getName() == null ? "" : category.getName().trim();
+        category.setName(name);
+
         boolean exists = categoryRepo.findAll()
                 .stream()
-                .anyMatch(c -> c.getName() != null && c.getName().equalsIgnoreCase(category.getName()));
+                .anyMatch(c -> c.getName() != null && c.getName().trim().equalsIgnoreCase(name));
         if (exists) {
             return "Equipment category with that name already exists";
         }
+
         categoryRepo.save(category);
         return "Equipment category saved successfully";
     }
@@ -40,16 +44,21 @@ public class EquipmentCategoryService {
         if (existing.isEmpty()) {
             return "not found";
         }
+
+        String name = newData.getName() == null ? "" : newData.getName().trim();
+        newData.setName(name);
+
         boolean duplicate = categoryRepo.findAll()
                 .stream()
                 .anyMatch(c -> c.getName() != null
-                        && c.getName().equalsIgnoreCase(newData.getName())
+                        && c.getName().trim().equalsIgnoreCase(name)
                         && !c.getId().equals(id));
         if (duplicate) {
             return "Equipment category with that name already exists";
         }
+
         EquipmentCategory c = existing.get();
-        c.setName(newData.getName());
+        c.setName(name);
         categoryRepo.save(c);
         return "Equipment category updated successfully";
     }
