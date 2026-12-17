@@ -17,6 +17,12 @@ public class StorageSlotService {
     private StorageSlotRepository slotRepo;
 
     public String saveSlot(StorageSlot slot) {
+        boolean exists = slotRepo.findAll()
+                .stream()
+                .anyMatch(s -> s.getSlotNumber() == slot.getSlotNumber());
+        if (exists) {
+            return "Storage slot with that slotNumber already exists";
+        }
         slotRepo.save(slot);
         return "Storage slot saved successfully";
     }
@@ -33,6 +39,12 @@ public class StorageSlotService {
         Optional<StorageSlot> existing = slotRepo.findById(id);
         if (existing.isEmpty()) {
             return "not found";
+        }
+        boolean duplicate = slotRepo.findAll()
+                .stream()
+                .anyMatch(s -> s.getSlotNumber() == newData.getSlotNumber() && !s.getId().equals(id));
+        if (duplicate) {
+            return "Storage slot with that slotNumber already exists";
         }
         StorageSlot s = existing.get();
         s.setSlotNumber(newData.getSlotNumber());

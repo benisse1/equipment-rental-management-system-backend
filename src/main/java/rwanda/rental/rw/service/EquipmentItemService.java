@@ -79,7 +79,11 @@ public class EquipmentItemService {
         EquipmentItem item = itemOpt.get();
         EquipmentCategory cat = catOpt.get();
 
-        if (item.getEquipmentCategories().contains(cat)) {
+        boolean alreadyHas = item.getEquipmentCategories()
+                .stream()
+                .anyMatch(c -> c.getId().equals(cat.getId()));
+
+        if (alreadyHas) {
             return "The equipment item already has that equipment category";
         }
 
